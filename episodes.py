@@ -101,7 +101,7 @@ def info(ch, slug, folder):
         # the description runs until the music credit or the next header
         d = re.search(r"^(?:## )?(?:DESCRIPTION|DESCRICAO)(?: EN)?:?[ \t]*\n((?:(?!Music from|#+ |[A-Z ]{4,}:?\s*$).*\n?)*)", txt, re.M)
         g = re.search(r"^(?:## )?TAGS:?[ \t]*\n?[ \t]*(\S.*)$", txt, re.M)
-        # the music licence needs its credit in the description: 7 posts went up without it (2026-12-06)
+        # the music license needs its credit in the description: 7 posts went up without it (2026-12-06)
         c = re.search(r"^Music from .*\n(?:.+\n?)*", txt, re.M)
         if t: return {"title": re.sub(r"\s*\(\d+ chars\)$", "", t.group(1).strip()),
                       "desc": "\n\n".join(filter(None, [d.group(1).strip() if d else "", c.group(0).strip() if c else ""])),

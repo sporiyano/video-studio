@@ -20,7 +20,7 @@ The engine is `_engine/make.py` in the channel root (the working folder); the sc
 - `globe`: low-poly Earth. `pin` [lat, lon], `label`, `big` (yellow label), `axis` (tilt + spin arrow), `view` `"wide"`, `spin`, `seed`.
 - `orbit`: Sun, orbit ring, small Earth; the camera pulls back from the Earth to the whole orbit. `count` [from, to], `prefix`, `suffix`, `label`, `speed`.
 - `objects`: shapes on a ground disc, with shadows. `items`, `camera` {`from`, `to`, `look`} (the camera glides from `from` to `to`),
-  `ground` (colour or `false`), `bg` (CSS background). An item: `shape` (`box`, `sphere`, `cylinder`, `cone`, `torus`, `capsule`),
+  `ground` (color or `false`), `bg` (CSS background). An item: `shape` (`box`, `sphere`, `cylinder`, `cone`, `torus`, `capsule`),
   `color`, `pos` [x, y, z] (y up, ground at 0), `size` [x, y, z], `rot` [degrees], `anim` (`pop`, `grow`, `spin`, `bob`),
   `at` (seconds into the beat), `label`. With the default camera the frame is about 3.5 units wide: keep x within -1.5..1.5 and stack things up (y) or back (z) instead.
 - `title`: one word on a sign (also what a beat without a scene gets). `text`.
@@ -51,7 +51,7 @@ Stop at every **gate** and wait for the user's OK in the chat. When they approve
    (options in the README). Show the user each beat with its scene in one line. Rules for scenes:
    - Something moves or pops in every 2-4 s: use `anim` and `at` in `objects`, a `pin` or `count` in the planet presets.
    - Put a number or a short word on a `label` (under 14 characters); the captions already carry the sentence.
-   - Neighbouring beats change preset or camera, so each cut reads as a new picture.
+   - Neighboring beats change preset or camera, so each cut reads as a new picture.
    A change after the user's notes goes into the next version (`script_v2.md`); never overwrite an approved script.
 3. **Voice.** `python _engine/make.py voice <slug>`. Write the script in the language of the voice:
    `python _engine/make.py voices` lists them; set `SS_VOICE` to one name (and `SS_RATE`, -10..10, default 1) before the command.

@@ -52,6 +52,6 @@ Channels, episodes, videos, keys and tokens (`youtube.json`, `remote.json`) stay
 
 The app runs on Windows only for now. A macOS or Linux port is welcome: open an issue first to plan it.
 
-## Licence
+## License
 
-By contributing, you agree that your work is released under the [MIT licence](LICENSE).
+By contributing, you agree that your work is released under the [MIT license](LICENSE).

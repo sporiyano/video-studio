@@ -133,17 +133,17 @@ with tempfile.TemporaryDirectory() as d:
     editor.save_note(d, {"id": a["id"], "text": "braço do guarda torto", "frame": 99, "video": "x"})
     n = editor.load_notes(d)[0]
     assert n["text"] == "braço do guarda torto" and n["frame"] == 15 and n["video"] == "v.mp4"  # only text/t0/t1/status change
-    mp4 = os.path.join(d, "v.mp4")  # every frame a different grey: lum = 8 * frame number
+    mp4 = os.path.join(d, "v.mp4")  # every frame a different gray: lum = 8 * frame number
     ff("-f", "lavfi", "-i", "nullsrc=s=1080x1920:r=30:d=1,geq=lum='8*N':cb=128:cr=128", "-pix_fmt", "yuv420p", mp4)
-    dot = os.path.join(d, "dot.png")  # the player at 405x720 CSS px, a red dot at its centre
+    dot = os.path.join(d, "dot.png")  # the player at 405x720 CSS px, a red dot at its center
     ff("-f", "lavfi", "-i", "nullsrc=s=405x720,format=rgba,geq=r='255*lt(abs(X-202),6)*lt(abs(Y-360),6)':g=0:b=0:a='255*lt(abs(X-202),6)*lt(abs(Y-360),6)'", "-frames:v", "1", dot)
     url = "data:image/png;base64," + base64.b64encode(open(dot, "rb").read()).decode()
     img = editor.note_frame(d, mp4, 15, url, a["id"])
     assert os.path.dirname(img) == os.path.join(d, "editor", "notes") and editor.load_notes(d)[0]["img"] == img
     assert size(img) == (1080, 1920)
-    r, g, bl = px(img, 540, 960); assert r > 200 and g < 60, (r, g, bl)  # the drawing lands at the frame centre
+    r, g, bl = px(img, 540, 960); assert r > 200 and g < 60, (r, g, bl)  # the drawing lands at the frame center
     ref = os.path.join(d, "ref.png"); ff("-i", mp4, "-ss", "0.5", "-frames:v", "1", ref)  # output seek is frame-exact
-    assert abs(px(img, 100, 100)[0] - px(ref, 100, 100)[0]) <= 2  # frame 15, not a neighbour (8 grey levels apart)
+    assert abs(px(img, 100, 100)[0] - px(ref, 100, 100)[0]) <= 2  # frame 15, not a neighbor (8 gray levels apart)
     assert editor.note_frame(d, mp4, 15, None, a["id"]) != img  # a second picture never overwrites the first
 assert get("/api/notes?ch=demo3d&slug=__nope__")[0] == 404
 
@@ -258,8 +258,8 @@ with tempfile.TemporaryDirectory() as d:
     imgs = editor.note_frame(d, mp4, [3, 15, 27], {"15": url}, a["id"], strokes=S)
     n = editor.load_notes(d)[0]
     assert [i["f"] for i in n["imgs"]] == [3, 15, 27] and n["strokes"] == S and n["frame"] == 3
-    grey = lambda png: (lambda r, g, b: abs(r - g) < 20)(*px(png, 540, 960))  # no red drawing at the centre
-    assert grey(imgs[0]) and px(imgs[1], 540, 960)[0] > 200 and not grey(imgs[1]) and grey(imgs[2])  # drawing on frame 15 only
+    gray = lambda png: (lambda r, g, b: abs(r - g) < 20)(*px(png, 540, 960))  # no red drawing at the center
+    assert gray(imgs[0]) and px(imgs[1], 540, 960)[0] > 200 and not gray(imgs[1]) and gray(imgs[2])  # drawing on frame 15 only
     # edit: drop 3, keep 15 untouched (same file, drawing kept), add 20, redraw nothing
     again = editor.note_frame(d, mp4, [15, 20], {}, a["id"], keep=True)
     n = editor.load_notes(d)[0]
@@ -268,7 +268,7 @@ with tempfile.TemporaryDirectory() as d:
     # redo frame 15 with its drawing erased: a fresh clean cut replaces it
     clean = editor.note_frame(d, mp4, [15, 20], {}, a["id"], keep=True, redo=[15], strokes={})
     n = editor.load_notes(d)[0]
-    assert clean[0] != imgs[1] and not os.path.exists(imgs[1]) and grey(clean[0]) and clean[1] == again[1] and n["strokes"] == {}
+    assert clean[0] != imgs[1] and not os.path.exists(imgs[1]) and gray(clean[0]) and clean[1] == again[1] and n["strokes"] == {}
     # no picture picked: the note keeps its text and loses its pictures
     assert editor.note_frame(d, mp4, [], {}, a["id"], keep=True) == []
     n = editor.load_notes(d)[0]

@@ -123,7 +123,7 @@ def brand(b, folder, errors):
     return out
 
 
-def normalise(folder, p):
+def normalize(folder, p):
     """(project, errors): every part checked; bad clips dropped with a readable reason."""
     errors = []
     p = p if isinstance(p, dict) else {}
@@ -239,7 +239,7 @@ def clips_raw(p):
 
 def load(folder):
     """(the project as the player should draw it, errors)."""
-    return normalise(folder, apply(raw(folder), history(folder)["steps"]))
+    return normalize(folder, apply(raw(folder), history(folder)["steps"]))
 
 
 def edit(folder, changes=None, add=None, fmt=None, remove=None, tracks=None, newtrack=None):

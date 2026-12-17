@@ -1,6 +1,6 @@
 :root {
   --arw: 9; --arh: 16;  /* video shape until the file loads; then each video/picture sets its own box (see the top of app.js) */
-  /* Design tokens: layered near-black greys, hairline borders, one orange accent.
+  /* Design tokens: layered near-black grays, hairline borders, one orange accent.
      New code uses these names only. */
   --bg: #0d0e10;          /* app background, the sidebar and "wells": video, script, fields, chart */
   --surface: #141518;     /* panels: main view, chat */
@@ -58,7 +58,7 @@
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
-/* touch: no grey tap flash, no double-tap wait, no pull-to-refresh over the app, no iOS zoom into a small field */
+/* touch: no gray tap flash, no double-tap wait, no pull-to-refresh over the app, no iOS zoom into a small field */
 html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
 :where(button, a, select, summary, [role="tab"]) { touch-action: manipulation; }
 @media (pointer: coarse) { input, textarea, select { font-size: 16px !important; } }
@@ -119,7 +119,7 @@ svg.ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-wid
 .empty-state h3 { margin: 0; font-size: var(--fs-md); font-weight: 600; color: var(--text); }
 .empty-state p { margin: 0; max-width: 44ch; font-size: var(--fs-base); }
 
-/* ---------- sidebar (Linear-style: labelled rows on the app background) ---------- */
+/* ---------- sidebar (Linear-style: labeled rows on the app background) ---------- */
 #side {
   width: 236px; flex-shrink: 0; display: flex; flex-direction: column; gap: 1px; padding: 2px 10px 0 12px;
   position: relative; z-index: 20; user-select: none;
@@ -393,7 +393,7 @@ body.tab-dragging, body.tab-dragging * { cursor: grabbing !important; user-selec
 .stepper li.done button:hover .dot { border-color: var(--ok); }
 
 /* ---------- Estúdio: Visão geral and the 6 steps ---------- */
-/* one centred column on every page; the stepper sits over its centre */
+/* one centered column on every page; the stepper sits over its center */
 #studio { --col: 1040px; --pad: 24px; }
 #studio > .studio-nav { display: grid; grid-template-columns: 1fr minmax(0, 720px) 1fr; align-items: center; gap: 12px; padding: 10px 12px; }
 .nav-ov { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: var(--text-dim); padding: 6px 12px; border-radius: var(--radius-sm); font-weight: 500; white-space: nowrap; }
@@ -501,7 +501,7 @@ body.tab-dragging, body.tab-dragging * { cursor: grabbing !important; user-selec
 .ov-empty { max-width: 46ch; margin: 10vh auto 0; text-align: center; display: grid; justify-items: center; gap: 12px; }
 .ov-empty svg { width: 30px; height: 30px; color: var(--accent); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
 .ov-empty p { margin: 0 0 4px; color: var(--text-dim); }
-/* narrow (chat open on a small window): the video goes above the text, centred */
+/* narrow (chat open on a small window): the video goes above the text, centered */
 @container (max-width: 720px) {
   .hero { grid-template-columns: 120px minmax(0, 1fr); gap: 20px; padding: 20px; }
   .ov-vid, .ov-vid:has(.ph) { width: 120px; }
@@ -992,7 +992,7 @@ dialog:is(#newch, #ytd) { max-height: 94vh; }
 
 /* extras.js: Análise do canal */
 /* Analytics: channel header tabs and the YouTube dashboard. Data marks: one blue (var(--info), validated on --surface);
-   deltas use --ok/--danger with an arrow, never colour alone. */
+   deltas use --ok/--danger with an arrow, never color alone. */
 .an { --series: var(--info); display: grid; gap: 16px; }
 .an h3 { margin: 0 0 12px; font-size: 14px; font-weight: 600; }
 .an-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
@@ -1535,7 +1535,7 @@ a.btn:hover { background: var(--surface-3); }
 .ovall-money { margin: 0; font-size: 13px; color: var(--text-dim); }
 .ovall-help { margin: 8px 0 16px; font-size: 13px; color: var(--text-dim); }
 
-/* Excluir episódio: quiet until hovered, then the danger colour */
+/* Excluir episódio: quiet until hovered, then the danger color */
 /* "…" menus: secondary actions, a separator, then the destructive one in red */
 .pop.menu { width: auto; min-width: 200px; max-width: 320px; padding: 4px; }
 .pop.menu hr { margin: 4px -4px; }

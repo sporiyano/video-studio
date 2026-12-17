@@ -62,7 +62,7 @@ else: raise AssertionError("bad kind")
 # ---------- credits: unique, in order, files with no credit or outside the library skipped
 assert L.credits([whoosh, song, whoosh, bell, "C:/nowhere.mp3"]) == ["Whoosh by Ana, CC0", "Verão by Zé, CC BY 4.0"]
 
-# ---------- Freesound: CC0 filter in the query, key in the header and never in the URL, licence re-checked
+# ---------- Freesound: CC0 filter in the query, key in the header and never in the URL, license re-checked
 KEY = "sekret123"
 reqs = []
 SOUND = {"id": 42, "name": "Door Slam!", "duration": 2.0, "license": "Creative Commons 0", "username": "bob",

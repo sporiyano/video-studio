@@ -293,7 +293,7 @@ The Review editor shows the waveforms and runs the ffmpeg checks by itself. For 
   "script": "script_v1.md",
   "beats":  [{ "n": 1, "t0": 0.0, "t1": 3.2, "text": "Octopuses have three hearts." }],
   "words":  [{ "w": "Octopuses", "t0": 0.0, "t1": 0.6, "beat": 1 }],
-  "shots":  [{ "id": "b01", "set": "colour card", "beat": 1, "t0": 0.0, "t1": 3.2 }],
+  "shots":  [{ "id": "b01", "set": "color card", "beat": 1, "t0": 0.0, "t1": 3.2 }],
   "stills": [{ "file": "stills/b01.png", "shot": "b01", "t": 1.6 }],
   "checks": [{ "t": 3.2, "t1": 4.0, "kind": "caption-wide", "text": "Caption wider than the safe zone" }],
   "sfx":    [{ "t": 1.5, "file": "whoosh.wav", "gain_db": -6 }],

@@ -22,7 +22,7 @@ function h(tag, cls, html) {
   return e;
 }
 
-// Text as word spans; *word* marks a highlight in the brand colour. Text is escaped: it comes from a project file.
+// Text as word spans; *word* marks a highlight in the brand color. Text is escaped: it comes from a project file.
 function words(text, into) {
   const parts = String(text || "").split(/(\*[^*]+\*)/);
   const out = [];

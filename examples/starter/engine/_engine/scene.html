@@ -28,7 +28,7 @@ R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.out
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.insertBefore(R.domElement, document.getElementById('labs'));
 const cam = new THREE.PerspectiveCamera(34, W / H, 0.05, 600);
-cam.setViewOffset(W, H, 30, 70, W, H);  // aim at the safe-area centre (510, 890), not the frame centre
+cam.setViewOffset(W, H, 30, 70, W, H);  // aim at the safe-area center (510, 890), not the frame center
 const scene = new THREE.Scene();
 
 // ---------- helpers ----------
@@ -122,7 +122,7 @@ P.globe = (s, ctx) => {
     const arc = new THREE.Mesh(new THREE.TorusGeometry(1.32, .028, 8, 64, Math.PI * 1.5), am); arc.rotation.x = Math.PI / 2;
     const head = new THREE.Mesh(new THREE.ConeGeometry(.08, .2, 12), am); head.position.set(1.32, 0, 0); head.rotation.x = -Math.PI / 2; arrow.add(arc, head); tilt.add(arrow);
   }
-  const lon0 = s.pin ? -THREE.MathUtils.degToRad(s.pin[1]) - .5 : 0;  // the pin starts a little left of centre and drifts across
+  const lon0 = s.pin ? -THREE.MathUtils.degToRad(s.pin[1]) - .5 : 0;  // the pin starts a little left of center and drifts across
   const far = s.view === 'wide';
   return {
     group, bg: SPACE, labels,
@@ -183,7 +183,7 @@ P.objects = (s, ctx) => {  // free composition: [{shape, color, pos, size, rot, 
     group.add(m); items.push({ m, it, base: m.position.clone(), size: m.scale.clone() });
     if (it.label) labels.push({ el: ctx.label(it.label, it.big), obj: m, at: (it.at || 0) + .3 });
   }
-  const c = s.camera || {}, from = c.from || [4, 2.8, 11], to = c.to || [2.5, 2.4, 9.5], look = c.look || [0, .3, 0];  // the 9:16 frame is narrow: about 3.5 units wide at the centre
+  const c = s.camera || {}, from = c.from || [4, 2.8, 11], to = c.to || [2.5, 2.4, 9.5], look = c.look || [0, .3, 0];  // the 9:16 frame is narrow: about 3.5 units wide at the center
   return {
     group, bg: s.bg || 'linear-gradient(180deg, #8fd3ff 0%, #d8f1ff 55%, #fff4e0 100%)', labels,
     update(t) {

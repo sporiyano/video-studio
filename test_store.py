@@ -34,7 +34,7 @@ def refused(members, path="skills/x", why=""):
     return msg
 
 
-# ---------- catalog: every entry complete, pinned and from a known licence
+# ---------- catalog: every entry complete, pinned and from a known license
 cat = S.catalog()
 assert cat and len({e["id"] for e in cat}) == len(cat)
 for e in cat:

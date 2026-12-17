@@ -14,7 +14,7 @@ def tile(n):
     im.putalpha(mask)
     ink = (27, 16, 6, 255)
     cx, cy = s / 2, s / 2
-    r = s * 0.22  # play triangle, nudged right to look centred
+    r = s * 0.22  # play triangle, nudged right to look centered
     d.polygon([(cx - r * 0.8, cy - r), (cx - r * 0.8, cy + r), (cx + r * 1.05, cy)], fill=ink)
     return im.resize((n, n), Image.LANCZOS)
 

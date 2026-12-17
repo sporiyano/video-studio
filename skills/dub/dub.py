@@ -203,7 +203,7 @@ def align(script, heard):
         if tag == "equal" or (tag == "replace" and i1 - i0 == j1 - j0):  # 1:1 swaps = whisper typos
             for k in range(i1 - i0):
                 times[i0 + k] = (heard[j0 + k]["t0"], heard[j0 + k]["t1"])
-    for i in range(len(script)):  # words whisper missed: split the gap between known neighbours
+    for i in range(len(script)):  # words whisper missed: split the gap between known neighbors
         if times[i] is None:
             j = i
             while j < len(script) and times[j] is None:
@@ -234,7 +234,7 @@ def captions(a):
 
 # ------------------------------------------------------------------ burn: mix + draw text on the clean picture
 def safe_box(W, H):
-    """(x0, x1, y0, y1) for centred text. 9:16 = YouTube Shorts safe area below y 720 (button column cut), else 5 %."""
+    """(x0, x1, y0, y1) for centered text. 9:16 = YouTube Shorts safe area below y 720 (button column cut), else 5 %."""
     if H > W:
         k = W / 1080
         return 60 * k, 880 * k, 240 * k, 1540 * k
@@ -398,7 +398,7 @@ if __name__ == "__main__":
     b.add_argument("--texts", help="extra on-screen texts json [{text, t0, t1, x?, y?, size?}] (x, y, size = fractions)")
     b.add_argument("--font", default=os.path.join(HERE, "Montserrat-Black.ttf"))
     b.add_argument("--size", type=float, default=70 / 1920, help="caption height, fraction of frame height")
-    b.add_argument("--y", type=float, help="caption centre, fraction of height (9:16 0.703, else 0.85)")
+    b.add_argument("--y", type=float, help="caption center, fraction of height (9:16 0.703, else 0.85)")
     b.add_argument("--case", choices=["lower", "upper", "keep"], default="lower")
     q = sub.add_parser("qa")
     q.add_argument("mp4")
