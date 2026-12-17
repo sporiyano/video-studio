@@ -112,7 +112,7 @@ MIT License, Copyright © 2010-2026 three.js authors. The full text is in that f
 ## Skills from the in-app store (`skills/catalog.json`)
 
 The store does not ship these skills: it downloads each one, on the user's click, from its own repository at the
-commit pinned in the catalog, and shows its licence next to it. Only skills under licences that allow reuse (MIT,
+commit pinned in the catalog, and shows its license next to it. Only skills under licenses that allow reuse (MIT,
 Apache-2.0) are listed.
 
 ## Ideas, not code

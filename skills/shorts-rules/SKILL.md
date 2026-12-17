@@ -71,14 +71,14 @@ The YouTube Shorts interface covers part of the frame:
 - the left 60 px and the right 120 px, x > 960;
 - the button column (like, comment, share): x > 880 from y = 720 down.
 
-Safe area: x 60-960, y 240-1540, and only x 60-880 below y = 720. Its centre is about (510, 890), slightly left of and
-above the frame centre. Aim the camera or the crop at that centre. Scale the numbers for other 9:16 sizes.
+Safe area: x 60-960, y 240-1540, and only x 60-880 below y = 720. Its center is about (510, 890), slightly left of and
+above the frame center. Aim the camera or the crop at that center. Scale the numbers for other 9:16 sizes.
 
 Clamp every caption, label and graphic in code, never by hand:
 
 ```python
 def safe_clamp(cx, cy, w, h, W=1080, H=1920):
-    """Centre of a w x h box, moved inside the Shorts safe area."""
+    """Center of a w x h box, moved inside the Shorts safe area."""
     k = W / 1080
     x0, x1, y0, y1 = 60 * k, 960 * k, 240 * k, 1540 * k
     if cy + h / 2 > 720 * k:          # the button column starts at y 720
@@ -88,7 +88,7 @@ def safe_clamp(cx, cy, w, h, W=1080, H=1920):
     return cx, cy
 ```
 
-Check the framing on stills with the blocked areas shaded in a translucent colour.
+Check the framing on stills with the blocked areas shaded in a translucent color.
 
 ## 4. Voice (two stages)
 
@@ -120,18 +120,18 @@ The first render of any change is a test at about 30 % resolution. There is no s
 - The test has no depth of field: before the final, render one full-quality still of frame 0 and of each face
   close-up and check the focus on a crop.
 - A contact sheet hides jitter and flicker: for labels, pointers and walls, also look at a strip of about 8
-  consecutive frames. Two faces on the same plane flicker (z-fighting): offset one by a few millimetres.
+  consecutive frames. Two faces on the same plane flicker (z-fighting): offset one by a few millimeters.
 
 ## 6. Sound effects, music and mix
 
 - **Sound effects** from your own library first. If you download one, only CC0, CC BY or public domain. Keep the
-  source, author and licence in a manifest and credit every CC BY sound in the description. Never NC, ND or SA.
+  source, author and license in a manifest and credit every CC BY sound in the description. Never NC, ND or SA.
 - About one distinct sound file per 1.5 s of video, no file more than 3 times, a sound on every cut, pop-in and big
   gesture. The hook gets a whoosh, a pop or a soft impact; heavy hits are for the climax.
 - **Levels:** the effects bed about 20 dB under the voice; only the few big hits louder (6-9 dB under the voice).
 - **Music** from a real licensed track, never composed in code. One free source with an API (no key):
   `GET https://api.freetouse.com/v3/music/tracks/search?query=<mood>&limit=20&order=downloads`. Use only tracks with
-  `"is_premium": false`. Their licence asks for a credit in the description, which must be there before the video
+  `"is_premium": false`. Their license asks for a credit in the description, which must be there before the video
   goes public or unlisted, or Content ID may claim it:
 
   ```
@@ -161,12 +161,12 @@ Then a version in another language is a data change (see the `dub` skill for a f
 - [ ] Frame 0 shows the subject, the main prop and a caption; the voice starts in the first 0.3 s.
 - [ ] No unplanned silence of 0.4 s or more; -14 LUFS (+-1), true peak at or below -1 dBTP on the mp4.
 - [ ] A contact sheet (one frame every 2-3 s) checked: nothing frozen, something changes every 2-4 s, lighting and
-      colour read on a phone.
+      color read on a phone.
 - [ ] Safe-zone overlays on 4 or more frames: captions, faces and labels inside.
 - [ ] Captions match the audio word for word.
 - [ ] The last frame flows into frame 0.
 - [ ] Facts checked, sources in the description.
-- [ ] Music licence checked and its credit in the description.
+- [ ] Music license checked and its credit in the description.
 
 ## Common mistakes
 
@@ -177,6 +177,6 @@ Then a version in another language is a data change (see the `dub` skill for a f
 | Captions placed with manual offsets | `safe_clamp` in code, checked with overlays. |
 | A slow intro or a title card | Start mid-action, the hook spoken in the first second. |
 | Characters standing still while the narrator talks | Idle motion (breathing, blinks, sway) plus a gesture per beat. |
-| A downloaded sound or track without a licence | CC0 / CC BY / public domain with credits, or a licensed music source. |
+| A downloaded sound or track without a license | CC0 / CC BY / public domain with credits, or a licensed music source. |
 | Publishing before the music credit is in the description | Add the credit first. |
 | Hard-coded frame numbers | Anchor to words. |

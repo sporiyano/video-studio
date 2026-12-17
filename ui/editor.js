@@ -123,7 +123,7 @@ window.Editor = (() => {
     q('#ed-stale').hidden = !E.tl.stale;
     q('#ed-fq').hidden = !E.tl.commands?.includes('frame');
     E.iss = null; renderChecks();
-    if (E.tl.lanes.stills?.length) Stills.load(ch, slug);  // their ✓/✗ colour the marks on the Cenas lane
+    if (E.tl.lanes.stills?.length) Stills.load(ch, slug);  // their ✓/✗ color the marks on the Cenas lane
     cmpFill();
     mixer();
     loadNotes();
@@ -689,7 +689,7 @@ window.Editor = (() => {
     const open = E.notes.filter(n => n.status === 'aberta').length;
     q('#ed-nc').textContent = E.notes.length;
     q('#ed-send').innerHTML = E.pending ? 'Salvando fotos…' : `Mandar ao Claude <span class="count">${open}</span>`; q('#ed-send').disabled = !open || E.pending > 0;  // all open notes, whatever the filter
-    const why = q('#ed-send-why');  // a grey button says why it is grey
+    const why = q('#ed-send-why');  // a gray button says why it is gray
     why.textContent = open || E.pending ? '' : E.notes.length ? 'Nenhuma nota aberta. As outras já foram enviadas ou resolvidas.'
       : E.still ? 'Nenhuma nota aberta. Clique no quadro para criar a primeira.' : 'Nenhuma nota aberta. Clique no vídeo para criar a primeira.';
     why.hidden = !why.textContent || !!ed; q('#ed-send').hidden = !!ed;  // an open form gets the room; Salvar comes first
@@ -954,7 +954,7 @@ window.Editor = (() => {
   const REPEAT_SEMI = [0, 3, -3, 2, -2, 4, -4];
   const live = { on: false, clips: {}, buf: null, K: null, n: 0 };
   const canLive = () => AC && E.tl?.play_stems && (E.tl.lanes.sfx || []).some(s => s.t != null);
-  function peakWin(sq, w) {  // [mean of the loudest w-sample window, its centre]
+  function peakWin(sq, w) {  // [mean of the loudest w-sample window, its center]
     let s = 0, best = 0, at = 0;
     for (let i = 0; i < sq.length; i++) { s += sq[i]; if (i >= w) s -= sq[i - w]; if (s > best) { best = s; at = i - (w >> 1); } }
     return [best / w, Math.max(0, at)];

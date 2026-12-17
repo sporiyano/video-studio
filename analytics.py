@@ -189,7 +189,7 @@ def video_msg(c, v, stage, todo):
              f"as pessoas ficam ou saem. Grave {p}\\ANALISE.json em JSON válido, neste formato:\n" + VID_SCHEMA + fu +
              "\nRegras: itens de até 15 palavras; moments com 2 a 5 segundos da curva (quedas e picos); followup só com os itens do checklist, senão []; next com 2 a 4 ações. "
              "Textos em português. No chat, responda só com a conclusão em 2 frases. Não mude a skill nem a engine sem o meu OK.",
-             f"Analyse the video \"{v['title']}\" ({v['id']}){' ' + when if when else ''}. Numbers: its entry in _analytics\\youtube.json (compare with the channel average) "
+             f"Analyze the video \"{v['title']}\" ({v['id']}){' ' + when if when else ''}. Numbers: its entry in _analytics\\youtube.json (compare with the channel average) "
              f"and {p}\\video.json (daily views, traffic, a 100-point retention curve). Open the episode's script and timeline (folder field) to say at which second and why "
              f"people stay or leave. Write {p}\\ANALISE.json as valid JSON, in this format:\n" + VID_SCHEMA + fu +
              "\nRules: items of up to 15 words; moments with 2 to 5 seconds of the curve (drops and peaks); followup only with the checklist items, else []; next with 2 to 4 actions. "
@@ -402,7 +402,7 @@ def analysis_msg(c, rep, prev=None, scope=""):
     if len(pick) < n:  # the user narrowed it: old videos are no reference any more
         ids, since = ", ".join(v["id"] for v in pick) or "-", pick[-1]["published"] if pick else "-"
         fu += config.L(f"\nEscopo escolhido pelo usuário: analise só estes {len(pick)} vídeos (de {since} em diante), ignore os outros em cards, padrões e médias: {ids}.",
-                f"\nScope picked by the user: analyse only these {len(pick)} videos (from {since} on), leave the others out of cards, patterns and averages: {ids}.",
+                f"\nScope picked by the user: analyze only these {len(pick)} videos (from {since} on), leave the others out of cards, patterns and averages: {ids}.",
                 f"\nAlcance elegido por el usuario: analiza solo estos {len(pick)} vídeos (desde {since}), deja los demás fuera de cards, patrones y medias: {ids}.")
     return config.L(f"Atualizei _analytics\\youtube.md e youtube.json com os números do canal {t} no YouTube ({n} vídeos). "
              "Analise os vídeos principais, os melhores e os piores: abra os roteiros e as entregas dos episódios (campo folder) para dizer POR QUE cada número saiu assim. "
@@ -411,7 +411,7 @@ def analysis_msg(c, rep, prev=None, scope=""):
              "concretos (segundo, plano, palavra do título); 0 a 2 cards pattern; next com 3 a 5 ações para o próximo vídeo; engine pode ser []. "
              "Textos em português. No chat, responda só com a conclusão em 2 frases. Não mude a skill nem a engine sem o meu OK.",
              f"I updated _analytics\\youtube.md and youtube.json with the YouTube numbers of the channel {t} ({n} videos). "
-             "Analyse the main videos, the best and the worst: open the episode scripts and deliveries (folder field) to say WHY each number came out that way. "
+             "Analyze the main videos, the best and the worst: open the episode scripts and deliveries (folder field) to say WHY each number came out that way. "
              "Write _analytics\\ANALISE.json (replace the previous one), as valid JSON, in this format. The app draws each card with the video's thumbnail, retention curve and numbers, "
              "so write only the why and what to change:\n" + AN_SCHEMA + fu + "\nRules: ids from youtube.json, only videos with 100 views or more and without skip: true (YouTube did not show them in the feed); why and fix with 1 to 3 items of up to 15 words, "
              "concrete (second, shot, title word); 0 to 2 pattern cards; next with 3 to 5 actions for the next video; engine may be []. "

@@ -116,7 +116,7 @@
 .ed-send .count { background: rgba(0, 0, 0, .18); color: inherit; }
 .ed-send:disabled { background: var(--surface-3); border-color: var(--surface-3); color: var(--text-dim); opacity: 1; }
 .ed-send:disabled .count { background: var(--surface-4); }
-.ed-send-why { flex: none; margin: 0; font-size: 13px; line-height: 1.4; color: var(--text-dim); }  /* why the button is grey */
+.ed-send-why { flex: none; margin: 0; font-size: 13px; line-height: 1.4; color: var(--text-dim); }  /* why the button is gray */
 
 /* status filter: Todas | Abertas | Enviadas | Resolvidas, count over name (one row of names does not fit the panel) */
 .ed-filter { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, auto)); justify-content: space-between; gap: 2px; padding: 2px; border-radius: var(--radius-sm); background: var(--bg); }

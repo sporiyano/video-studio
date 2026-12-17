@@ -7,7 +7,7 @@
   let P = null, O = {}, layers = [], blocks = [], sounds = [], caps = null, safe = null;
   let now = 0, playing = false, clock = null, lastPost = 0, raf = 0;
 
-  // ---------- colours ----------
+  // ---------- colors ----------
   const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   const lum = (hex) => { const [r, g, b] = rgb(hex).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const mix = (hex, to, k) => "#" + rgb(hex).map((v, i) => Math.round(v + (rgb(to)[i] - v) * k).toString(16).padStart(2, "0")).join("");

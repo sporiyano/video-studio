@@ -223,7 +223,7 @@ def freesound(q, key, fetch=urllib.request.urlopen):
 
 def freesound_get(item, key, fetch=urllib.request.urlopen, kind="sfx"):
     """Download the HQ mp3 preview of a CC0 sound into logs/library/freesound and index it with its credit.
-    Only item["id"] is trusted: name, licence and preview URL are read again from the API (the original file needs
+    Only item["id"] is trusted: name, license and preview URL are read again from the API (the original file needs
     OAuth2; the preview needs only the key)."""
     if not key: raise ValueError("Falta a chave FREESOUND_API_KEY (Configuração).")
     sid = item.get("id") if isinstance(item, dict) else None

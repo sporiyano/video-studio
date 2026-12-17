@@ -739,7 +739,7 @@ new ResizeObserver(([e]) => {
   anRT = setTimeout(() => { if (anEp(cs()?.ep) && tab === 'studio') renderPage(true); }, 150);
 }).observe($('#page'));
 $('#page').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches?.('tr[data-an-v]')) e.target.click(); });
-// a video with no public picture gets YouTube's 120 px grey placeholder: leave the square empty instead
+// a video with no public picture gets YouTube's 120 px gray placeholder: leave the square empty instead
 $('#page').addEventListener('load', e => { if (e.target.matches?.('.an-th img') && e.target.naturalWidth === 120) e.target.style.visibility = 'hidden'; }, true);
 
 // ---------- the episode overview: its video's analysis and the checklist from the channel analysis ----------

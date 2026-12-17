@@ -4,7 +4,7 @@ Video Studio is a small project with one maintainer. These rules apply to issues
 
 ## What is expected
 
-- Be respectful. Criticise the code or the idea, never the person.
+- Be respectful. Criticize the code or the idea, never the person.
 - Assume good intent. Ask before you accuse.
 - Stay on the topic of the issue or pull request.
 - English and Portuguese are both fine.

@@ -18,7 +18,7 @@ The example channel of Video Studio: narrated explainer Shorts with real-time 3D
   |---|---|---|
   | `globe` | low-poly Earth with clouds and atmosphere | `pin` [lat, lon], `label`, `big` (yellow label), `axis` (tilt + spin arrow), `view` `"wide"`, `spin`, `seed` |
   | `orbit` | Sun, orbit ring, small Earth; the camera pulls back from the Earth to the whole orbit | `count` [from, to], `prefix`, `suffix`, `label`, `speed`, `start`, `seed` |
-  | `objects` | free composition of shapes on a ground disc, with shadows | `items` (below), `camera` {`from`, `to`, `look`}, `ground` (colour or `false`), `bg` (CSS) |
+  | `objects` | free composition of shapes on a ground disc, with shadows | `items` (below), `camera` {`from`, `to`, `look`}, `ground` (color or `false`), `bg` (CSS) |
   | `title` | one word on a sign (the fallback) | `text` |
 
   An `objects` item: `shape` (`box`, `sphere`, `cylinder`, `cone`, `torus`, `capsule`), `color`, `pos` [x, y, z], `size` [x, y, z],

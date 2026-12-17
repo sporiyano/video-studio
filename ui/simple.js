@@ -343,7 +343,7 @@ window.Simple = (() => {
   const num = (k, label, v, min, step, max = '') => `<label class="sm-field"><span>${label}</span>
     <input type="number" data-k="${k}" min="${min}" ${max !== '' ? `max="${max}"` : ''} step="${step}" value="${Math.round(v * 100) / 100}"></label>`;
   function inspector() {
-    if (noting) return;  // the note form holds the panel until it is saved or cancelled
+    if (noting) return;  // the note form holds the panel until it is saved or canceled
     const c = clipOf(sel), box = q('.sm-insp');
     if (!c) {
       const n = clips().length;
